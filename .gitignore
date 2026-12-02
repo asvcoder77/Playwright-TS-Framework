@@ -14,3 +14,5 @@ node_modules/
 # Allure reporting
 /allure-results/
 /allure-report/
+# Environment variables
+.env
