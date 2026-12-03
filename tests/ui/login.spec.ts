@@ -1,9 +1,9 @@
 import { test, expect } from '@playwright/test';
-import { LoginPage } from '../../pages/LoginPage';
+import { PageObjectManager } from '../../pages/PageObjectManager';
 
 test('Verify successful login with valid credentials', async ({ page }) => {
 
-    const loginPage = new LoginPage(page);
+    const { loginPage } = new PageObjectManager(page);
 
     await loginPage.goTo();
     // await page.pause();
@@ -17,7 +17,7 @@ test('Verify successful login with valid credentials', async ({ page }) => {
 
 test('Verify invalid login with incorrect password', async ({ page }) => {
 
-    const loginPage = new LoginPage(page);
+    const { loginPage } = new PageObjectManager(page);
 
     await loginPage.goTo();
 

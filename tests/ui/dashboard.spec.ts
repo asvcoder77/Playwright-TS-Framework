@@ -1,8 +1,8 @@
 import { test, expect } from '@playwright/test';
-import { LoginPage } from '../../pages/LoginPage';
-import { DashboardPage } from '../../pages/DashboardPage';
+import { PageObjectManager } from '../../pages/PageObjectManager';
 
-let dashboardPage: DashboardPage;
+let pageObjectManager: PageObjectManager;
+let dashboardPage: PageObjectManager['dashboardPage'];
 
 const productName = 'ZARA COAT 3';
 const authFile = 'playwright/.auth/user.json';
@@ -18,7 +18,7 @@ test.beforeAll(async ({ browser }) => {
     });
     const page = await context.newPage();
 
-    const loginPage = new LoginPage(page);
+    const { loginPage } = new PageObjectManager(page);
 
     await loginPage.goTo();
 
@@ -38,7 +38,8 @@ test.beforeAll(async ({ browser }) => {
 
 test.beforeEach(async ({ page }) => {
 
-    dashboardPage = new DashboardPage(page);
+    pageObjectManager = new PageObjectManager(page);
+    dashboardPage = pageObjectManager.dashboardPage;
 
     await page.goto(
         'https://rahulshettyacademy.com/client/#/dashboard/dash'

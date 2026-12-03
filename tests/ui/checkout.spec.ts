@@ -1,12 +1,10 @@
 import { test, expect } from '@playwright/test';
-import { LoginPage } from '../../pages/LoginPage';
-import { DashboardPage } from '../../pages/DashboardPage';
-import { CartPage } from '../../pages/CartPage';
-import { CheckoutPage } from '../../pages/CheckoutPage';
+import { PageObjectManager } from '../../pages/PageObjectManager';
 
-let dashboardPage: DashboardPage;
-let cartPage: CartPage;
-let checkoutPage: CheckoutPage;
+let pageObjectManager: PageObjectManager;
+let dashboardPage: PageObjectManager['dashboardPage'];
+let cartPage: PageObjectManager['cartPage'];
+let checkoutPage: PageObjectManager['checkoutPage'];
 
 const productName = 'ZARA COAT 3';
 const productPrice = '$ 11500';
@@ -25,7 +23,7 @@ test.beforeAll(async ({ browser }) => {
 
     const page = await context.newPage();
 
-    const loginPage = new LoginPage(page);
+    const { loginPage } = new PageObjectManager(page);
 
     await loginPage.goTo();
 
@@ -45,9 +43,8 @@ test.beforeAll(async ({ browser }) => {
 
 test.beforeEach(async ({ page }) => {
 
-    dashboardPage = new DashboardPage(page);
-    cartPage = new CartPage(page);
-    checkoutPage = new CheckoutPage(page);
+    pageObjectManager = new PageObjectManager(page);
+    ({ dashboardPage, cartPage, checkoutPage } = pageObjectManager);
 
     await page.goto(
         'https://rahulshettyacademy.com/client/#/dashboard/dash'

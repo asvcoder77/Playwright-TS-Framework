@@ -1,16 +1,12 @@
 import { test, expect } from '@playwright/test';
-import { LoginPage } from '../../pages/LoginPage';
-import { DashboardPage } from '../../pages/DashboardPage';
-import { CartPage } from '../../pages/CartPage';
-import { CheckoutPage } from '../../pages/CheckoutPage';
-import { OrderConfirmationPage } from '../../pages/OrderConfirmationPage';
-import { OrdersPage } from '../../pages/OrdersPage';
+import { PageObjectManager } from '../../pages/PageObjectManager';
 
-let dashboardPage: DashboardPage;
-let cartPage: CartPage;
-let checkoutPage: CheckoutPage;
-let orderConfirmationPage: OrderConfirmationPage;
-let ordersPage: OrdersPage;
+let pageObjectManager: PageObjectManager;
+let dashboardPage: PageObjectManager['dashboardPage'];
+let cartPage: PageObjectManager['cartPage'];
+let checkoutPage: PageObjectManager['checkoutPage'];
+let orderConfirmationPage: PageObjectManager['orderConfirmationPage'];
+let ordersPage: PageObjectManager['ordersPage'];
 
 let orderId: string;
 
@@ -30,7 +26,7 @@ test.beforeAll(async ({ browser }) => {
 
     const page = await context.newPage();
 
-    const loginPage = new LoginPage(page);
+    const { loginPage } = new PageObjectManager(page);
 
     await loginPage.goTo();
 
@@ -50,11 +46,14 @@ test.beforeAll(async ({ browser }) => {
 
 test.beforeEach(async ({ page }) => {
 
-    dashboardPage = new DashboardPage(page);
-    cartPage = new CartPage(page);
-    checkoutPage = new CheckoutPage(page);
-    orderConfirmationPage = new OrderConfirmationPage(page);
-    ordersPage = new OrdersPage(page);
+    pageObjectManager = new PageObjectManager(page);
+    ({
+        dashboardPage,
+        cartPage,
+        checkoutPage,
+        orderConfirmationPage,
+        ordersPage
+    } = pageObjectManager);
 
     await page.goto(
         'https://rahulshettyacademy.com/client/#/dashboard/dash'
