@@ -1,8 +1,5 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../fixtures/test-fixtures';
 import { PageObjectManager } from '../../pages/PageObjectManager';
-
-let pageObjectManager: PageObjectManager;
-let dashboardPage: PageObjectManager['dashboardPage'];
 
 const productName = 'ZARA COAT 3';
 const authFile = 'playwright/.auth/user.json';
@@ -37,22 +34,21 @@ test.beforeAll(async ({ browser }) => {
 });
 
 test.beforeEach(async ({ page }) => {
-
-    pageObjectManager = new PageObjectManager(page);
-    dashboardPage = pageObjectManager.dashboardPage;
-
     await page.goto(
         'https://rahulshettyacademy.com/client/#/dashboard/dash'
     );
 });
 
-test('Verify product search', async ({ page }) => {
+test('Verify product search', async ({ pageObjects }) => {
+    const { dashboardPage } = pageObjects;
 
     await dashboardPage.searchProduct(productName);
-    await expect(dashboardPage.productNames).toHaveText([productName]);
+    await expect(dashboardPage.productNames)
+        .toHaveText([productName]);
 });
 
-test('Verify viewing product details', async ({ page }) => {
+test('Verify viewing product details', async ({ page, pageObjects }) => {
+    const { dashboardPage } = pageObjects;
 
     await dashboardPage.viewProduct(productName);
 
@@ -61,7 +57,8 @@ test('Verify viewing product details', async ({ page }) => {
     await expect(page.locator('h2')).toHaveText(productName);
 });
 
-test('Verify adding a product to the cart', async ({ page }) => {
+test('Verify adding a product to the cart', async ({ page, pageObjects }) => {
+    const { dashboardPage } = pageObjects;
 
     await dashboardPage.addProductToCart(productName);
 
@@ -70,7 +67,8 @@ test('Verify adding a product to the cart', async ({ page }) => {
     })).toBeVisible();
 });
 
-test('Verify navigation to cart and validate product', async ({ page }) => {
+test('Verify navigation to cart and validate product', async ({ page, pageObjects }) => {
+    const { dashboardPage } = pageObjects;
 
     await dashboardPage.addProductToCart(productName);
 

@@ -1,10 +1,5 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../fixtures/test-fixtures';
 import { PageObjectManager } from '../../pages/PageObjectManager';
-
-let pageObjectManager: PageObjectManager;
-let dashboardPage: PageObjectManager['dashboardPage'];
-let cartPage: PageObjectManager['cartPage'];
-let checkoutPage: PageObjectManager['checkoutPage'];
 
 const productName = 'ZARA COAT 3';
 const productPrice = '$ 11500';
@@ -41,10 +36,8 @@ test.beforeAll(async ({ browser }) => {
     await context.close();
 });
 
-test.beforeEach(async ({ page }) => {
-
-    pageObjectManager = new PageObjectManager(page);
-    ({ dashboardPage, cartPage, checkoutPage } = pageObjectManager);
+test.beforeEach(async ({ page, pageObjects }) => {
+    const { dashboardPage, cartPage, checkoutPage } = pageObjects;
 
     await page.goto(
         'https://rahulshettyacademy.com/client/#/dashboard/dash'
@@ -59,14 +52,16 @@ test.beforeEach(async ({ page }) => {
     await expect(page).toHaveURL(/\/dashboard\/order\?/);
 });
 
-test('Verify product details on the checkout page', async ({ page }) => {
+test('Verify product details on the checkout page', async ({ pageObjects }) => {
+    const { checkoutPage } = pageObjects;
 
     await expect(checkoutPage.productName).toHaveText(productName);
 
     await expect(checkoutPage.productPrice).toHaveText(productPrice);
 });
 
-test('Verify successful order placement', async ({ page }) => {
+test('Verify successful order placement', async ({ page, pageObjects }) => {
+    const { checkoutPage } = pageObjects;
 
     await checkoutPage.selectCountry(country);
 

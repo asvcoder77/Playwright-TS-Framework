@@ -1,12 +1,5 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../fixtures/test-fixtures';
 import { PageObjectManager } from '../../pages/PageObjectManager';
-
-let pageObjectManager: PageObjectManager;
-let dashboardPage: PageObjectManager['dashboardPage'];
-let cartPage: PageObjectManager['cartPage'];
-let checkoutPage: PageObjectManager['checkoutPage'];
-let orderConfirmationPage: PageObjectManager['orderConfirmationPage'];
-let ordersPage: PageObjectManager['ordersPage'];
 
 let orderId: string;
 
@@ -44,16 +37,14 @@ test.beforeAll(async ({ browser }) => {
     await context.close();
 });
 
-test.beforeEach(async ({ page }) => {
-
-    pageObjectManager = new PageObjectManager(page);
-    ({
+test.beforeEach(async ({ page, pageObjects }) => {
+    const {
         dashboardPage,
         cartPage,
         checkoutPage,
         orderConfirmationPage,
         ordersPage
-    } = pageObjectManager);
+    } = pageObjects;
 
     await page.goto(
         'https://rahulshettyacademy.com/client/#/dashboard/dash'
@@ -80,7 +71,8 @@ test.beforeEach(async ({ page }) => {
     await expect(page).toHaveURL(/\/dashboard\/myorders$/);
 });
 
-test('Verify placed order is displayed in the orders page', async ({ page }) => {
+test('Verify placed order is displayed in the orders page', async ({ pageObjects }) => {
+    const { ordersPage } = pageObjects;
 
     await expect(ordersPage.getOrder(orderId)).toBeVisible();
 
@@ -88,7 +80,8 @@ test('Verify placed order is displayed in the orders page', async ({ page }) => 
         .toContainText(productName);
 });
 
-test('Verify viewing order details', async ({ page }) => {
+test('Verify viewing order details', async ({ page, pageObjects }) => {
+    const { ordersPage } = pageObjects;
 
     await ordersPage.viewOrder(orderId);
 
@@ -99,7 +92,8 @@ test('Verify viewing order details', async ({ page }) => {
     })).toBeVisible();
 });
 
-test('Verify deleting an order', async ({ page }) => {
+test('Verify deleting an order', async ({ pageObjects }) => {
+    const { ordersPage } = pageObjects;
 
     await ordersPage.deleteOrder(orderId);
 

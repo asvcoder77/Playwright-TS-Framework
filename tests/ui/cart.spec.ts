@@ -1,9 +1,5 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../fixtures/test-fixtures';
 import { PageObjectManager } from '../../pages/PageObjectManager';
-
-let pageObjectManager: PageObjectManager;
-let dashboardPage: PageObjectManager['dashboardPage'];
-let cartPage: PageObjectManager['cartPage'];
 
 const productName = 'ZARA COAT 3';
 const authFile = 'playwright/.auth/user.json';
@@ -37,10 +33,8 @@ test.beforeAll(async ({ browser }) => {
     await context.close();
 });
 
-test.beforeEach(async ({ page }) => {
-
-    pageObjectManager = new PageObjectManager(page);
-    ({ dashboardPage, cartPage } = pageObjectManager);
+test.beforeEach(async ({ page, pageObjects }) => {
+    const { dashboardPage, cartPage } = pageObjects;
 
     await page.goto(
         'https://rahulshettyacademy.com/client/#/dashboard/dash'
@@ -52,24 +46,27 @@ test.beforeEach(async ({ page }) => {
 
     await expect(page).toHaveURL(/\/dashboard\/cart$/);
 
-    await expect(cartPage.getProduct(productName)).toBeVisible();
+    await expect(cartPage.getProduct(productName).first()).toBeVisible();
 });
 
-test('Verify removing a product from the cart', async ({ page }) => {
+test('Verify removing a product from the cart', async ({ pageObjects }) => {
+    const { cartPage } = pageObjects;
    
     await cartPage.removeProduct(productName);
 
     await expect(cartPage.getProduct(productName)).toHaveCount(0);
 });
 
-test('Verify Continue Shopping functionality', async ({ page }) => {
+test('Verify Continue Shopping functionality', async ({ page, pageObjects }) => {
+    const { cartPage } = pageObjects;
 
     await cartPage.continueShopping();
 
     await expect(page).toHaveURL(/\/dashboard\/dash$/);
 });
 
-test('Verify navigation from cart to checkout', async ({ page }) => {
+test('Verify navigation from cart to checkout', async ({ page, pageObjects }) => {
+    const { cartPage } = pageObjects;
 
     await cartPage.proceedToCheckout();
 

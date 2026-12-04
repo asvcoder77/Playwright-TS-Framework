@@ -1,9 +1,7 @@
-import { test, expect } from '@playwright/test';
-import { PageObjectManager } from '../../pages/PageObjectManager';
+import { test, expect } from '../fixtures/test-fixtures';
 
-test('Verify successful login with valid credentials', async ({ page }) => {
-
-    const { loginPage } = new PageObjectManager(page);
+test('Verify successful login with valid credentials', async ({ page, pageObjects }) => {
+    const { loginPage } = pageObjects;
 
     await loginPage.goTo();
     // await page.pause();
@@ -15,9 +13,8 @@ test('Verify successful login with valid credentials', async ({ page }) => {
     await expect(page).toHaveURL('https://rahulshettyacademy.com/client/#/dashboard/dash');
 });
 
-test('Verify invalid login with incorrect password', async ({ page }) => {
-
-    const { loginPage } = new PageObjectManager(page);
+test('Verify invalid login with incorrect password', async ({ page, pageObjects }) => {
+    const { loginPage } = pageObjects;
 
     await loginPage.goTo();
 
