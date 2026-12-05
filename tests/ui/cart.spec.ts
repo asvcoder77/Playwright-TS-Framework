@@ -1,37 +1,6 @@
 import { test, expect } from '../fixtures/test-fixtures';
-import { PageObjectManager } from '../../pages/PageObjectManager';
 
 const productName = 'ZARA COAT 3';
-const authFile = 'playwright/.auth/user.json';
-
-test.use({
-    storageState: authFile
-});
-
-test.beforeAll(async ({ browser }) => {
-
-    const context = await browser.newContext({
-        storageState: undefined
-    });
-    const page = await context.newPage();
-
-    const { loginPage } = new PageObjectManager(page);
-
-    await loginPage.goTo();
-
-    await loginPage.login(
-        process.env.APP_EMAIL!,
-        process.env.APP_PASSWORD!
-    );
-
-    await expect(page).toHaveURL(
-        'https://rahulshettyacademy.com/client/#/dashboard/dash'
-    );
-
-    await context.storageState({ path: authFile });
-
-    await context.close();
-});
 
 test.beforeEach(async ({ page, pageObjects }) => {
     const { dashboardPage, cartPage } = pageObjects;

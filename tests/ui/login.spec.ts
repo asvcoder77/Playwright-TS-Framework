@@ -1,5 +1,9 @@
 import { test, expect } from '../fixtures/test-fixtures';
 
+test.use({
+    storageState: undefined,
+});
+
 test('Verify successful login with valid credentials', async ({ page, pageObjects }) => {
     const { loginPage } = pageObjects;
 
