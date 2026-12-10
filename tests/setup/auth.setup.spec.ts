@@ -1,26 +1,18 @@
 import { test as setup, expect } from '@playwright/test';
 import { PageObjectManager } from '../../pages/PageObjectManager';
+import { getTestAccount } from '../helpers/accounts';
 
-setup('Authenticate user', async ({ page }) => {
+for (const accountNumber of [1, 2]) {
+    setup(`Authenticate account ${accountNumber}`, async ({ page }) => {
+        const account = getTestAccount(accountNumber);
+        const { loginPage } = new PageObjectManager(page);
 
-    const { loginPage } = new PageObjectManager(page);
-    const email = process.env.APP_EMAIL;
-    const password = process.env.APP_PASSWORD;
+        await loginPage.goTo();
+        await loginPage.login(account.email, account.password);
 
-    if (!email || !password) {
-        throw new Error(
-            'APP_EMAIL and APP_PASSWORD must be configured before running authentication setup'
-        );
-    }
-
-    await loginPage.goTo();
-
-    await loginPage.login(email, password);
-
-    await expect(page).toHaveURL(/dashboard/);
-
-    await page.context().storageState({
-        path: 'playwright/.auth/user.json'
+        await expect(page).toHaveURL(/dashboard/);
+        await page.context().storageState({
+            path: account.storageState,
+        });
     });
-
-});
+}

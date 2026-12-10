@@ -1,4 +1,4 @@
-import { Page, Locator } from '@playwright/test';
+import { Page, Locator, expect } from '@playwright/test';
 
 export class CartPage {
 
@@ -23,6 +23,20 @@ export class CartPage {
             .filter({ hasText: productName })
             .locator('button.btn-danger')
             .click();
+    }
+
+    async clearCart() {
+        await this.page.waitForLoadState('networkidle');
+        let productCount = await this.cartProducts.count();
+
+        while (productCount > 0) {
+            await this.cartProducts
+                .nth(productCount - 1)
+                .locator('button.btn-danger')
+                .click();
+            productCount -= 1;
+            await expect(this.cartProducts).toHaveCount(productCount);
+        }
     }
 
     getProduct(productName: string): Locator {

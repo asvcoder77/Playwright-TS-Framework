@@ -10,7 +10,7 @@ export default defineConfig({
   fullyParallel: false,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
-  workers: process.env.CI ? 1 : 1,
+  workers: 2,
   reporter: 'html',
   use: {
     browserName: 'chromium',
@@ -21,7 +21,13 @@ export default defineConfig({
 
   projects: [
     {
+      name: 'setup',
+      testMatch: '**/setup/auth.setup.spec.ts',
+    },
+    {
       name: 'chromium',
+      dependencies: ['setup'],
+      testIgnore: '**/setup/auth.setup.spec.ts',
       use: { ...devices['Desktop Chrome'] },
     },
   ],

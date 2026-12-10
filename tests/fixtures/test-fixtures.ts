@@ -1,15 +1,22 @@
 import { test as base, expect } from '@playwright/test';
 import { PageObjectManager } from '../../pages/PageObjectManager';
+import { getTestAccount, type TestAccount } from '../helpers/accounts';
 
 type FrameworkFixtures = {
     pageObjects: PageObjectManager;
 };
 
-export const test = base.extend<FrameworkFixtures>({
-    // Reuse the authenticated browser session for tests using this fixture.
-    // The file must already exist before the test run starts.
-    storageState: async ({}, use) => {
-        await use('playwright/.auth/user.json');
+type FrameworkWorkerFixtures = {
+    testAccount: TestAccount;
+};
+
+export const test = base.extend<FrameworkFixtures, FrameworkWorkerFixtures>({
+    testAccount: [async ({}, use, workerInfo) => {
+        await use(getTestAccount(workerInfo.parallelIndex + 1));
+    }, { scope: 'worker' }],
+
+    storageState: async ({ testAccount }, use) => {
+        await use(testAccount.storageState);
     },
 
     pageObjects: async ({ page }, use) => {

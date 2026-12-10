@@ -9,6 +9,12 @@ test.beforeEach(async ({ page, pageObjects }) => {
         'https://rahulshettyacademy.com/client/#/dashboard/dash'
     );
 
+    await dashboardPage.navigateToCart();
+    await cartPage.clearCart();
+    await page.goto(
+        'https://rahulshettyacademy.com/client/#/dashboard/dash'
+    );
+
     await dashboardPage.addProductToCart(productName);
 
     await dashboardPage.navigateToCart();

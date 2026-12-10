@@ -4,10 +4,33 @@ test.use({
     storageState: undefined,
 });
 
+let orderId = '';
+
 const productName = 'ZARA COAT 3';
 const country = 'India';
 
-test('Complete a purchase and verify the order ID', async ({ page, pageObjects }) => {
+test.afterEach(async ({ page, pageObjects }) => {
+    if (!orderId) {
+        return;
+    }
+
+    const { ordersPage } = pageObjects;
+    const createdOrder = ordersPage.getOrder(orderId);
+
+    await page.goto(
+        'https://rahulshettyacademy.com/client/#/dashboard/myorders'
+    );
+    await page.waitForLoadState('networkidle');
+
+    if (await createdOrder.count()) {
+        await ordersPage.deleteOrder(orderId);
+        await expect(createdOrder).toHaveCount(0);
+    }
+
+    orderId = '';
+});
+
+test('Complete a purchase and verify the order ID', async ({ page, pageObjects, testAccount }) => {
     const {
         loginPage,
         dashboardPage,
@@ -16,18 +39,15 @@ test('Complete a purchase and verify the order ID', async ({ page, pageObjects }
         orderConfirmationPage,
         ordersPage
     } = pageObjects;
-    const email = process.env.APP_EMAIL;
-    const password = process.env.APP_PASSWORD;
-
-    if (!email || !password) {
-        throw new Error(
-            'APP_EMAIL and APP_PASSWORD must be configured before running the E2E order flow'
-        );
-    }
-
     await loginPage.goTo();
-    await loginPage.login(email, password);
+    await loginPage.login(testAccount.email, testAccount.password);
     await expect(page).toHaveURL(/\/dashboard\/dash$/);
+
+    await dashboardPage.navigateToCart();
+    await cartPage.clearCart();
+    await page.goto(
+        'https://rahulshettyacademy.com/client/#/dashboard/dash'
+    );
 
     await dashboardPage.addProductToCart(productName);
     await dashboardPage.navigateToCart();
@@ -40,7 +60,7 @@ test('Complete a purchase and verify the order ID', async ({ page, pageObjects }
     await checkoutPage.placeOrder();
     await expect(orderConfirmationPage.successMessage).toBeVisible();
 
-    const orderId = await orderConfirmationPage.getOrderId();
+    orderId = await orderConfirmationPage.getOrderId();
     expect(orderId).toBeTruthy();
 
     await orderConfirmationPage.navigateToOrders();

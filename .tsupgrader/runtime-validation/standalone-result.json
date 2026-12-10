@@ -1,0 +1,84 @@
+{
+  "planHash": "a798433d189ba7f32335d2a26298af1b5dd20ff431bc223843cdbf40db8ab98c",
+  "phase": "standalone",
+  "recordedAtUtc": "2026-12-09T21:43:09.3267309Z",
+  "retryCount": 0,
+  "resetBaseline": false,
+  "complete": true,
+  "result": {
+    "setupSucceeded": true,
+    "setupDurationMs": 1574,
+    "setupFailureOutput": null,
+    "assertions": [
+      {
+        "name": "tests-pass",
+        "kind": "process",
+        "verificationMethod": "test-results",
+        "passed": false,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 1,
+        "outputSample": "npm warn Unknown env config \u0022scripts-prepend-node-path\u0022. This will stop working in the next major version of npm.\r\n\r\n\u003E playwright-ts-framework@1.0.0 test\r\n\u003E playwright test\r\n\r\n\r\nRunning 17 tests using 2 workers\r\n\r\n[1/17] [setup] \u203A tests\\setup\\auth.setup.spec.ts:6:5 \u203A Authenticate account 1\r\n[2/17] [setup] \u203A tests\\setup\\auth.setup.spec.ts:6:5 \u203A Authenticate account 2\r\n  1) [setup] \u203A tests\\setup\\auth.setup.spec.ts:6:5 \u203A Authenticate account 2 \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\r\n\r\n    Error: APP_EMAIL_2 and APP_PASSWORD_2 must be configured before running the test suite\r\n\r\n       at fixtures\\accounts.ts:17\r\n\r\n      15 |\r\n      16 |     if (!email || !password) {\r\n    \u003E 17 |         throw new Error(\r\n         |               ^\r\n      18 |             \u0060${emailVariable} and ${passwordVariable} must be configured before running the test suite\u0060\r\n      19 |         );\r\n      20 |     }\r\n        at getTestAccount (C:\\Users\\vishn\\Automation\\Playwright-TS-Framework\\tests\\fixtures\\accounts.ts:17:15)\r\n        at C:\\Users\\vishn\\Automation\\Playwright-TS-Framework\\tests\\setup\\auth.setup.spec.ts:7:25\r\n\r\n    Error Context: test-results\\setup-auth.setup-Authenticate-account-2-setup\\error-context.md\r\n\r\n\r\n  1 failed\r\n    [setup] \u203A tests\\setup\\auth.setup.spec.ts:6:5 \u203A Authenticate account 2 \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\r\n  15 did not run\r\n  1 passed (15.7s)\r\n",
+        "durationMs": 17041,
+        "testResults": {
+          "testFramework": "unknown",
+          "runnerDetectedFrom": "none",
+          "testsTotal": 0,
+          "testsPassed": 0,
+          "testsFailed": 0,
+          "testsSkipped": 0,
+          "parseFailed": true
+        }
+      }
+    ],
+    "executions": [
+      {
+        "source": "setup[0]",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "args": [
+          "ci"
+        ],
+        "cwd": "C:\\Users\\vishn\\Automation\\Playwright-TS-Framework",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": "C:\\Program Files\\nodejs\\node.EXE",
+        "nodeVersion": "v24.14.0",
+        "packageManager": "npm",
+        "packageManagerExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "packageManagerVersion": "11.9.0",
+        "cleanup": {
+          "RootProcessId": 16312,
+          "Completed": true,
+          "ProcessesObserved": 5,
+          "ProcessesTerminated": 1,
+          "Failure": null
+        }
+      },
+      {
+        "source": "tests-pass",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "args": [
+          "test"
+        ],
+        "cwd": "C:\\Users\\vishn\\Automation\\Playwright-TS-Framework",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": "C:\\Program Files\\nodejs\\node.EXE",
+        "nodeVersion": "v24.14.0",
+        "packageManager": "npm",
+        "packageManagerExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "packageManagerVersion": "11.9.0",
+        "cleanup": {
+          "RootProcessId": 23524,
+          "Completed": true,
+          "ProcessesObserved": 21,
+          "ProcessesTerminated": 1,
+          "Failure": null
+        }
+      }
+    ]
+  }
+}

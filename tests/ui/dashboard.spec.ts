@@ -2,7 +2,15 @@ import { test, expect } from '../fixtures/test-fixtures';
 
 const productName = 'ZARA COAT 3';
 
-test.beforeEach(async ({ page }) => {
+test.beforeEach(async ({ page, pageObjects }) => {
+    const { dashboardPage, cartPage } = pageObjects;
+
+    await page.goto(
+        'https://rahulshettyacademy.com/client/#/dashboard/dash'
+    );
+
+    await dashboardPage.navigateToCart();
+    await cartPage.clearCart();
     await page.goto(
         'https://rahulshettyacademy.com/client/#/dashboard/dash'
     );

@@ -4,26 +4,25 @@ test.use({
     storageState: undefined,
 });
 
-test('Verify successful login with valid credentials', async ({ page, pageObjects }) => {
+test('Verify successful login with valid credentials', async ({ page, pageObjects, testAccount }) => {
     const { loginPage } = pageObjects;
 
     await loginPage.goTo();
-    // await page.pause();
     await loginPage.login(
-        process.env.APP_EMAIL!,
-        process.env.APP_PASSWORD!
+        testAccount.email,
+        testAccount.password
     );
 
     await expect(page).toHaveURL('https://rahulshettyacademy.com/client/#/dashboard/dash');
 });
 
-test('Verify invalid login with incorrect password', async ({ page, pageObjects }) => {
+test('Verify invalid login with incorrect password', async ({ page, pageObjects, testAccount }) => {
     const { loginPage } = pageObjects;
 
     await loginPage.goTo();
 
     await loginPage.login(
-        process.env.APP_EMAIL!,
+        testAccount.email,
         'WrongPassword123'
     );
 
