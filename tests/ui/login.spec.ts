@@ -1,32 +1,40 @@
 import { test, expect } from '../fixtures/test-fixtures';
+import { PageObjectManager } from '../../pages/PageObjectManager';
+import { readLoginTestCases } from '../helpers/login-test-data';
 
 test.use({
     storageState: undefined,
 });
 
-test('Verify successful login with valid credentials', async ({ page, pageObjects, testAccount }) => {
-    const { loginPage } = pageObjects;
+test('Verify login outcomes from Excel test data', async ({ browser }, testInfo) => {
+    const baseURL = testInfo.project.use.baseURL;
+    if (typeof baseURL !== 'string') {
+        throw new Error('The login-data project must define a string baseURL.');
+    }
 
-    await loginPage.goTo();
-    await loginPage.login(
-        testAccount.email,
-        testAccount.password
-    );
+    const loginCases = await readLoginTestCases();
 
-    await expect(page).toHaveURL('https://rahulshettyacademy.com/client/#/dashboard/dash');
-});
+    for (const loginCase of loginCases) {
+        await test.step(`Login case: ${loginCase.caseId}`, async () => {
+            const context = await browser.newContext({ baseURL });
+            try {
+                const page = await context.newPage();
+                const { loginPage } = new PageObjectManager(page);
 
-test('Verify invalid login with incorrect password', async ({ page, pageObjects, testAccount }) => {
-    const { loginPage } = pageObjects;
+                await loginPage.goTo();
+                await loginPage.login(loginCase.username, loginCase.password);
 
-    await loginPage.goTo();
-
-    await loginPage.login(
-        testAccount.email,
-        'WrongPassword123'
-    );
-
-    await expect(page.getByText('Incorrect email or password.')).toBeVisible();
-
-    await expect(page).toHaveURL('https://rahulshettyacademy.com/client/#/auth/login');
+                if (loginCase.expectedOutcome === 'success') {
+                    await expect.soft(page).toHaveURL(/dashboard\/dash$/);
+                } else {
+                    await expect.soft(
+                        page.getByText(loginCase.expectedMessage, { exact: true })
+                    ).toBeVisible();
+                    await expect.soft(page).toHaveURL(/auth\/login$/);
+                }
+            } finally {
+                await context.close();
+            }
+        });
+    }
 });

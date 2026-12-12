@@ -25,9 +25,14 @@ export default defineConfig({
       testMatch: '**/setup/auth.setup.spec.ts',
     },
     {
+      name: 'login-data',
+      testMatch: '**/ui/login.spec.ts',
+      use: { ...devices['Desktop Chrome'] },
+    },
+    {
       name: 'chromium',
       dependencies: ['setup'],
-      testIgnore: '**/setup/auth.setup.spec.ts',
+      testIgnore: ['**/setup/auth.setup.spec.ts', '**/ui/login.spec.ts'],
       use: { ...devices['Desktop Chrome'] },
     },
   ],

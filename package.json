@@ -4,7 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "playwright test"
+    "test": "playwright test",
+    "test:login": "playwright test tests/ui/login.spec.ts --project=login-data"
   },
   "keywords": [],
   "author": "",
@@ -12,9 +13,22 @@
   "type": "commonjs",
   "devDependencies": {
     "@playwright/test": "^1.65.1",
-    "@types/node": "^26.6.11"
+    "@types/node": "^26.6.11",
+    "exceljs": "^4.4.0"
   },
   "dependencies": {
     "dotenv": "^18.0.10"
+  },
+  "overrides": {
+    "exceljs": {
+      "archiver": "^8.0.0",
+      "glob": "^14.0.6",
+      "minimatch": "^11.0.12",
+      "readdir-glob": "^4.0.0",
+      "rimraf": "^6.1.4",
+      "unzipper": "^0.12.5",
+      "uuid": "^11.1.1",
+      "zip-stream": "^7.0.5"
+    }
   }
 }
