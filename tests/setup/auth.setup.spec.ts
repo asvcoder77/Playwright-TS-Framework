@@ -1,6 +1,6 @@
 import { test as setup, expect } from '@playwright/test';
-import { PageObjectManager } from '../../pages/PageObjectManager';
-import { getTestAccount } from '../helpers/accounts';
+import { PageObjectManager } from '../../src/pages/page-object-manager';
+import { getTestAccount } from '../../src/data/accounts';
 
 for (const accountNumber of [1, 2]) {
     setup(`Authenticate account ${accountNumber}`, async ({ page }) => {

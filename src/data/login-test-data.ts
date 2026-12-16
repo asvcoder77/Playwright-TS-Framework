@@ -1,7 +1,7 @@
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { Workbook } from 'exceljs';
-import { getEnvironmentVariable } from '../../config/env';
+import { getEnvironmentVariable } from '../../config/environment.config';
 
 type LoginTestCase =
     | {
@@ -18,7 +18,7 @@ type LoginTestCase =
         expectedMessage: string;
     };
 
-const workbookPath = path.resolve(__dirname, '../data/login-test-data.xlsx');
+const workbookPath = path.resolve(__dirname, '../../test-data/login-test-data.xlsx');
 const requiredHeaders = [
     'caseId',
     'username',

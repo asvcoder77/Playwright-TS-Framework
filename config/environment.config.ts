@@ -7,6 +7,7 @@ export type TestEnvironment = 'qa' | 'staging' | 'production';
 export interface EnvironmentConfig {
     environment: TestEnvironment;
     baseURL: string;
+    apiBaseURL: string;
     accounts: {
         account1: {
             email: string;
@@ -61,19 +62,27 @@ export function loadEnvironmentConfig(
     }
 
     const baseURL = readRequired('BASE_URL');
+    const configuredApiBaseURL = mergedEnvironment.API_BASE_URL?.trim();
+    let apiBaseURL: string;
 
     try {
         const url = new URL(baseURL);
         if (url.protocol !== 'http:' && url.protocol !== 'https:') {
             throw new Error();
         }
+        apiBaseURL = configuredApiBaseURL || url.origin;
+        const apiUrl = new URL(apiBaseURL);
+        if (apiUrl.protocol !== 'http:' && apiUrl.protocol !== 'https:') {
+            throw new Error();
+        }
     } catch {
-        throw new Error('Environment variable "BASE_URL" must be a valid HTTP or HTTPS URL.');
+        throw new Error('BASE_URL and API_BASE_URL must be valid HTTP or HTTPS URLs.');
     }
 
     return {
         environment,
         baseURL,
+        apiBaseURL,
         accounts: {
             account1: {
                 email: readRequired('APP_EMAIL_1'),

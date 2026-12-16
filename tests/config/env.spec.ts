@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { loadEnvironmentConfig } from '../../config/env';
+import { loadEnvironmentConfig } from '../../config/environment.config';
 
 const requiredValues = [
     'BASE_URL=https://example.com',
@@ -38,6 +38,7 @@ test('defaults to QA and loads .env', () => {
 
     expect(config.environment).toBe('qa');
     expect(config.baseURL).toBe('https://example.com');
+    expect(config.apiBaseURL).toBe('https://example.com');
 });
 
 test('loads QA, staging, and production environment files', () => {

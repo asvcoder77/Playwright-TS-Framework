@@ -1,6 +1,6 @@
-import { test, expect } from '../fixtures/test-fixtures';
-import { PageObjectManager } from '../../pages/PageObjectManager';
-import { readLoginTestCases } from '../helpers/login-test-data';
+import { test, expect } from '../../../src/fixtures/test.fixture';
+import { PageObjectManager } from '../../../src/pages/page-object-manager';
+import { readLoginTestCases } from '../../../src/data/login-test-data';
 
 test.use({
     storageState: undefined,

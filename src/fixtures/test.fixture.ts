@@ -1,6 +1,6 @@
 import { test as base, expect } from '@playwright/test';
-import { PageObjectManager } from '../../pages/PageObjectManager';
-import { getTestAccount, type TestAccount } from '../helpers/accounts';
+import { PageObjectManager } from '../pages/page-object-manager';
+import { getTestAccount, type TestAccount } from '../data/accounts';
 
 type FrameworkFixtures = {
     pageObjects: PageObjectManager;

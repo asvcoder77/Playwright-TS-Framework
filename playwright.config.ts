@@ -1,5 +1,5 @@
 import { defineConfig, devices } from '@playwright/test';
-import { env } from './config/env';
+import { env } from './config/environment.config';
 
 export default defineConfig({
   testDir: './tests',
@@ -25,14 +25,25 @@ export default defineConfig({
       testMatch: '**/setup/auth.setup.spec.ts',
     },
     {
+      name: 'api',
+      testMatch: '**/api/**/*.spec.ts',
+      use: {
+        baseURL: env.apiBaseURL,
+      },
+    },
+    {
       name: 'login-data',
-      testMatch: '**/ui/login.spec.ts',
+      testMatch: '**/ui/auth/login-data.spec.ts',
       use: { ...devices['Desktop Chrome'] },
     },
     {
       name: 'chromium',
       dependencies: ['setup'],
-      testIgnore: ['**/setup/auth.setup.spec.ts', '**/ui/login.spec.ts'],
+      testIgnore: [
+        '**/setup/auth.setup.spec.ts',
+        '**/ui/auth/login-data.spec.ts',
+        '**/api/**/*.spec.ts',
+      ],
       use: { ...devices['Desktop Chrome'] },
     },
   ],

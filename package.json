@@ -9,7 +9,8 @@
     "test:staging": "cross-env TEST_ENV=staging playwright test",
     "test:production": "cross-env TEST_ENV=production playwright test",
     "test:config": "playwright test tests/config/env.spec.ts",
-    "test:login": "playwright test tests/ui/login.spec.ts --project=login-data"
+    "test:api": "playwright test --project=api",
+    "test:login": "playwright test tests/ui/auth/login-data.spec.ts --project=login-data"
   },
   "keywords": [],
   "author": "",

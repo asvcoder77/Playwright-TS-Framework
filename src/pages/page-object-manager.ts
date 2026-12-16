@@ -1,11 +1,11 @@
 import { Page } from '@playwright/test';
 
-import { LoginPage } from './LoginPage';
-import { DashboardPage } from './DashboardPage';
-import { CartPage } from './CartPage';
-import { CheckoutPage } from './CheckoutPage';
-import { OrderConfirmationPage } from './OrderConfirmationPage';
-import { OrdersPage } from './OrdersPage';
+import { LoginPage } from './auth/login.page';
+import { DashboardPage } from './dashboard/dashboard.page';
+import { CartPage } from './cart/cart.page';
+import { CheckoutPage } from './checkout/checkout.page';
+import { OrderConfirmationPage } from './orders/order-confirmation.page';
+import { OrdersPage } from './orders/orders.page';
 
 export class PageObjectManager {
     readonly loginPage: LoginPage;
