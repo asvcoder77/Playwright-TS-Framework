@@ -6,13 +6,13 @@ test.beforeEach(async ({ page, pageObjects }) => {
     const { dashboardPage, cartPage } = pageObjects;
 
     await page.goto(
-        'https://rahulshettyacademy.com/client/#/dashboard/dash'
+        '#/dashboard/dash'
     );
 
     await dashboardPage.navigateToCart();
     await cartPage.clearCart();
     await page.goto(
-        'https://rahulshettyacademy.com/client/#/dashboard/dash'
+        '#/dashboard/dash'
     );
 });
 

@@ -1,6 +1,7 @@
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { Workbook } from 'exceljs';
+import { getEnvironmentVariable } from '../../config/env';
 
 type LoginTestCase =
     | {
@@ -57,7 +58,7 @@ function resolveEnvironmentReference(value: string, rowNumber: number): string {
     }
 
     const environmentVariable = reference[1];
-    const environmentValue = process.env[environmentVariable];
+    const environmentValue = getEnvironmentVariable(environmentVariable);
     if (!environmentValue) {
         throw new Error(
             `Login workbook row ${rowNumber}: environment variable "${environmentVariable}" is required but not set.`

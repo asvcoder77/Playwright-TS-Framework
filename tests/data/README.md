@@ -12,6 +12,22 @@ The login scenarios are stored in `login-test-data.xlsx` on the `LoginCases` wor
 
 The workbook contains a successful login case and an invalid-password case. Keep credentials out of the workbook and repository; configure `APP_EMAIL_1` and `APP_PASSWORD_1` in the ignored `.env` file. The Playwright config loads `.env` before the test runs.
 
+Environment configuration supports QA, staging, and production:
+
+- `.env` contains shared local configuration.
+- `.env.qa`, `.env.staging`, and `.env.production` contain environment-specific configuration.
+- `TEST_ENV` selects the environment and defaults to `qa`.
+- Environment-specific values override `.env`; operating-system environment variables have the highest precedence.
+- Copy `.env.example` to `.env` or create environment-specific files locally. Never commit real credentials.
+
+Run tests for a specific environment:
+
+```powershell
+npm run test:qa
+npm run test:staging
+npm run test:production
+```
+
 Run only the Excel-driven login test with:
 
 ```powershell

@@ -10,13 +10,13 @@ test.beforeEach(async ({ page, pageObjects }) => {
     const { dashboardPage, cartPage, checkoutPage } = pageObjects;
 
     await page.goto(
-        'https://rahulshettyacademy.com/client/#/dashboard/dash'
+        '#/dashboard/dash'
     );
 
     await dashboardPage.navigateToCart();
     await cartPage.clearCart();
     await page.goto(
-        'https://rahulshettyacademy.com/client/#/dashboard/dash'
+        '#/dashboard/dash'
     );
 
     await dashboardPage.addProductToCart(productName);
@@ -37,7 +37,7 @@ test.afterEach(async ({ page, pageObjects }) => {
     const createdOrder = ordersPage.getOrder(orderId);
 
     await page.goto(
-        'https://rahulshettyacademy.com/client/#/dashboard/myorders'
+        '#/dashboard/myorders'
     );
     await page.waitForLoadState('networkidle');
 

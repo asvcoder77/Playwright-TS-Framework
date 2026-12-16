@@ -5,6 +5,10 @@
   "main": "index.js",
   "scripts": {
     "test": "playwright test",
+    "test:qa": "cross-env TEST_ENV=qa playwright test",
+    "test:staging": "cross-env TEST_ENV=staging playwright test",
+    "test:production": "cross-env TEST_ENV=production playwright test",
+    "test:config": "playwright test tests/config/env.spec.ts",
     "test:login": "playwright test tests/ui/login.spec.ts --project=login-data"
   },
   "keywords": [],
@@ -14,7 +18,9 @@
   "devDependencies": {
     "@playwright/test": "^1.65.1",
     "@types/node": "^26.6.11",
-    "exceljs": "^4.4.0"
+    "cross-env": "^10.1.0",
+    "exceljs": "^4.4.0",
+    "typescript": "^7.0.2"
   },
   "dependencies": {
     "dotenv": "^18.0.10"

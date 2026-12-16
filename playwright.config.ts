@@ -1,5 +1,5 @@
 import { defineConfig, devices } from '@playwright/test';
-import 'dotenv/config';
+import { env } from './config/env';
 
 export default defineConfig({
   testDir: './tests',
@@ -14,7 +14,7 @@ export default defineConfig({
   reporter: 'html',
   use: {
     browserName: 'chromium',
-    baseURL: 'https://rahulshettyacademy.com/client/',
+    baseURL: env.baseURL,
     trace: 'on-first-retry',
     headless: false,
   },
