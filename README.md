@@ -10,7 +10,8 @@ Playwright Test automation framework for UI, API, and end-to-end testing.
 - `src/data/`: account and test-data loading helpers
 - `tests/`: setup, configuration, API, UI, and end-to-end tests
 - `test-data/`: external test data such as the login workbook
-- `playwright/.auth/`, `playwright-report/`, and `test-results/`: generated files
+- `playwright/.auth/`, `playwright-report/`, `test-results/`, `allure-results/`, and
+  `allure-report/`: generated files
 
 ## Setup
 
@@ -35,5 +36,20 @@ npm run test:api
 npm run test:login
 npx playwright test tests/e2e/orders/order-flow.spec.ts --project=chromium
 ```
+
+## Allure reports
+
+All test runs generate both the Playwright HTML report and Allure result files.
+After running tests, generate and open the Allure report:
+
+```powershell
+npm run test:login
+npm run allure:generate
+npm run allure:open
+```
+
+Replace `test:login` with `npm test` or another test script to report on a
+different test run. The Allure CLI requires Java to be installed and available
+on `PATH`.
 
 Do not commit real credentials or generated authentication state.
