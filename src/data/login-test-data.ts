@@ -1,7 +1,6 @@
-import { existsSync } from 'node:fs';
 import path from 'node:path';
-import { Workbook } from 'exceljs';
 import { getEnvironmentVariable } from '../../config/environment.config';
+import { readExcelRows } from '../utils/excel';
 
 type LoginTestCase =
     | {
@@ -69,63 +68,14 @@ function resolveEnvironmentReference(value: string, rowNumber: number): string {
 }
 
 export async function readLoginTestCases(): Promise<LoginTestCase[]> {
-    if (!existsSync(workbookPath)) {
-        throw new Error(`Login data workbook was not found: ${workbookPath}`);
-    }
-
-    const workbook = new Workbook();
-    await workbook.xlsx.readFile(workbookPath);
-
-    const worksheet = workbook.getWorksheet('LoginCases');
-    if (!worksheet) {
-        throw new Error('Login data workbook must contain a "LoginCases" worksheet.');
-    }
-
-    const headerRow = worksheet.getRow(1);
-    const headerColumns = new Map<string, number>();
-    for (let column = 1; column <= headerRow.cellCount; column += 1) {
-        const value = headerRow.getCell(column).value;
-        if (value === null || value === undefined || value === '') {
-            continue;
-        }
-        if (typeof value !== 'string') {
-            throw new Error(`Login workbook header in column ${column} must be text.`);
-        }
-
-        const header = value.trim();
-        if (headerColumns.has(header)) {
-            throw new Error(`Login data workbook contains duplicate header "${header}".`);
-        }
-        headerColumns.set(header, column);
-    }
-
-    for (const header of requiredHeaders) {
-        if (!headerColumns.has(header)) {
-            throw new Error(`Login data workbook is missing the required "${header}" column.`);
-        }
-    }
-
-    const getColumn = (header: typeof requiredHeaders[number]): number => {
-        const column = headerColumns.get(header);
-        if (column === undefined) {
-            throw new Error(`Login data workbook is missing the required "${header}" column.`);
-        }
-        return column;
-    };
-
+    const rows = await readExcelRows(workbookPath, 'LoginCases', requiredHeaders);
     const cases: LoginTestCase[] = [];
     const caseIds = new Set<string>();
     let hasSuccessCase = false;
     let hasFailureCase = false;
 
-    for (let rowNumber = 2; rowNumber <= worksheet.rowCount; rowNumber += 1) {
-        const row = worksheet.getRow(rowNumber);
-        const values = requiredHeaders.map(header => row.getCell(getColumn(header)).value);
-        if (values.every(value => value === null || value === undefined || value === '')) {
-            continue;
-        }
-
-        const caseId = getTextCell(row.getCell(getColumn('caseId')).value, 'caseId', rowNumber).trim();
+    for (const { rowNumber, values } of rows) {
+        const caseId = getTextCell(values.caseId, 'caseId', rowNumber).trim();
         if (!caseId) {
             throw new Error(`Login workbook row ${rowNumber}: "caseId" cannot be blank.`);
         }
@@ -135,11 +85,11 @@ export async function readLoginTestCases(): Promise<LoginTestCase[]> {
         caseIds.add(caseId);
 
         const username = resolveEnvironmentReference(
-            getTextCell(row.getCell(getColumn('username')).value, 'username', rowNumber),
+            getTextCell(values.username, 'username', rowNumber),
             rowNumber
         ).trim();
         const password = resolveEnvironmentReference(
-            getTextCell(row.getCell(getColumn('password')).value, 'password', rowNumber),
+            getTextCell(values.password, 'password', rowNumber),
             rowNumber
         );
         if (!username) {
@@ -147,7 +97,7 @@ export async function readLoginTestCases(): Promise<LoginTestCase[]> {
         }
 
         const outcome = getTextCell(
-            row.getCell(getColumn('expectedOutcome')).value,
+            values.expectedOutcome,
             'expectedOutcome',
             rowNumber
         ).trim().toLowerCase();
@@ -157,7 +107,7 @@ export async function readLoginTestCases(): Promise<LoginTestCase[]> {
             cases.push({ caseId, username, password, expectedOutcome: 'success' });
         } else if (outcome === 'failure') {
             const expectedMessage = getOptionalTextCell(
-                row.getCell(getColumn('expectedMessage')).value,
+                values.expectedMessage,
                 'expectedMessage',
                 rowNumber
             );

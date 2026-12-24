@@ -8,6 +8,7 @@ Playwright Test automation framework for UI, API, and end-to-end testing.
 - `src/fixtures/`: shared Playwright test fixtures
 - `src/pages/`: page objects grouped by application area
 - `src/data/`: account and test-data loading helpers
+- `src/utils/`: generic reusable helpers such as Excel workbook reading
 - `tests/`: setup, configuration, API, UI, and end-to-end tests
 - `test-data/`: external test data such as the login workbook
 - `playwright/.auth/`, `playwright-report/`, `test-results/`, `allure-results/`, and
